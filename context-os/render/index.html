@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cozy's Corner Produce Market — Fresh produce in Eight Mile, AL</title>
+<!-- DRAFT render · context-OS worked example · not for publish (managed-client gate) -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* committed COZYS_CORNER_DESIGN.md v0.3 tokens */
+  --color-primary:#2F5E30; --color-primary-dark:#234A26;
+  --color-accent:#B4482F; --color-accent-gold:#E7B23C;
+  --color-texture:#C08A3E; --color-leaf:#5FA23C;
+  --color-bg:#FBF8F1; --color-surface:#FFFFFF;
+  --color-text:#1E2A1E; --color-text-muted:#5C6657;
+  --shadow-sm:0 1px 3px rgba(30,42,30,.10);
+  --shadow-md:0 6px 20px rgba(30,42,30,.15);
+  --disp:'Fraunces',Georgia,serif; --body:'Inter',system-ui,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--color-bg);color:var(--color-text);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:var(--disp);line-height:1.05;font-weight:800}
+a{color:inherit}
+
+/* ---- header ---- */
+header{position:sticky;top:0;z-index:40;background:var(--color-primary);color:#fff}
+.hd{display:flex;align-items:center;justify-content:space-between;height:64px}
+.brand{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.02em;font-size:20px;color:#fff;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand .mono{width:34px;height:34px;border-radius:50%;background:#fff;color:var(--color-primary);display:grid;place-items:center;font-size:14px;font-weight:800}
+nav.main{display:flex;gap:26px}
+nav.main a{font-size:14px;font-weight:500;color:#fff;text-decoration:none;opacity:.92}
+nav.main a:hover{opacity:1;text-decoration:underline;text-underline-offset:4px}
+.burger{display:none;background:none;border:1px solid rgba(255,255,255,.4);border-radius:8px;color:#fff;width:44px;height:44px;font-size:18px;cursor:pointer}
+
+/* ---- buttons ---- */
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 22px;border-radius:8px;font-family:var(--body);font-weight:600;font-size:15px;text-decoration:none;cursor:pointer;border:none;transition:.2s}
+.btn-primary{background:var(--color-accent);color:#fff}      /* white text only — 5.37:1 */
+.btn-primary:hover{background:#98371f}
+.btn-secondary{background:transparent;color:var(--color-primary);border:1.5px solid var(--color-primary)}
+.btn-secondary:hover{background:rgba(47,94,48,.06)}
+
+/* ---- badges ---- */
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:4px 10px;border-radius:6px;font-family:var(--body);letter-spacing:.02em}
+.badge-sale{background:var(--color-accent);color:#fff}
+.badge-snap{background:var(--color-accent-gold);color:var(--color-text)}  /* dark text — 7.71:1 */
+.badge-local{background:var(--color-leaf);color:var(--color-text)}        /* dark text — 4.78:1 */
+
+/* ---- hero ---- */
+.hero{position:relative;min-height:520px;display:flex;align-items:center;overflow:hidden;background:var(--color-primary-dark)}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero .scrim{position:absolute;inset:0;background:linear-gradient(90deg,rgba(35,74,38,.82) 0%,rgba(35,74,38,.55) 45%,rgba(35,74,38,.15) 100%)}
+.hero .inner{position:relative;z-index:2;color:#fff;padding:64px 0;max-width:620px}
+.eyebrow{font-family:var(--disp);text-transform:uppercase;letter-spacing:.08em;font-weight:600;font-size:14px;color:#fff;opacity:.9;margin-bottom:14px}
+.hero h1{font-size:clamp(40px,6vw,56px);color:#fff;margin-bottom:16px}
+.hero p.sub{font-size:20px;font-weight:400;max-width:480px;margin-bottom:26px;color:#fff;opacity:.95}
+.hero .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:22px}
+.trust{font-size:14px;color:#fff;opacity:.9;display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.trust .snap{background:var(--color-accent-gold);color:var(--color-text);font-weight:700;padding:2px 8px;border-radius:5px;font-size:12px}
+
+/* ---- sections ---- */
+section{padding:56px 0}
+.sec-title{font-size:clamp(28px,4vw,40px);margin-bottom:8px}
+.sec-sub{color:var(--color-text-muted);margin-bottom:28px;font-size:16px}
+
+/* fresh cards */
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.card{background:var(--color-surface);border-radius:12px;box-shadow:var(--shadow-sm);overflow:hidden;display:flex;flex-direction:column}
+.card .ph{aspect-ratio:4/3;position:relative;display:grid;place-items:center;font-family:var(--disp);font-weight:800;font-size:20px;color:#fff;text-align:center;padding:12px}
+.card .ph .b{position:absolute;top:10px;left:10px}
+.card .body{padding:14px 16px 18px}
+.card .nm{font-weight:600;font-size:16px;margin-bottom:2px}
+.card .dsc{font-size:14px;color:var(--color-text-muted);margin-bottom:8px}
+.card .pr{font-family:var(--disp);font-weight:800;font-size:20px;color:var(--color-text)}
+.card .pr small{font-family:var(--body);font-weight:500;font-size:13px;color:var(--color-text-muted)}
+.link{display:inline-block;margin-top:22px;color:var(--color-primary);font-weight:600;text-decoration:none}
+.link:hover{text-decoration:underline;text-underline-offset:3px}
+
+/* promise band */
+.promise{background:var(--color-primary);color:#fff}
+.promise h2{color:#fff;font-size:clamp(26px,3.5vw,36px);margin-bottom:12px}
+.promise p{max-width:640px;opacity:.95;font-size:17px}
+
+/* affordable strip */
+.afford{background:#fff;border-top:1px solid #ece6da;border-bottom:1px solid #ece6da}
+.afford .row{display:flex;gap:32px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.afford h2{font-size:clamp(26px,3.5vw,36px);margin-bottom:10px}
+.afford p{color:var(--color-text-muted);max-width:520px}
+.afford .actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* how to get it */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{background:var(--color-surface);border-radius:12px;box-shadow:var(--shadow-sm);padding:24px;border-top:3px solid var(--color-leaf)}
+.tile h3{font-size:22px;margin-bottom:6px}
+.tile p{color:var(--color-text-muted);font-size:15px}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}
+.visit .map{aspect-ratio:16/10;border-radius:12px;background:
+   repeating-linear-gradient(45deg,#eee7d7,#eee7d7 12px,#e7dfcb 12px,#e7dfcb 24px);
+   display:grid;place-items:center;color:var(--color-text-muted);font-family:var(--disp);box-shadow:var(--shadow-sm)}
+.visit dl{display:grid;grid-template-columns:auto 1fr;gap:6px 16px;margin:16px 0 22px;font-size:16px}
+.visit dt{color:var(--color-text-muted)}
+.visit dd{font-weight:600}
+
+/* cross silo */
+.bridge{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.bridge a{display:block;background:var(--color-surface);border-radius:12px;box-shadow:var(--shadow-sm);padding:22px 24px;text-decoration:none;border-left:3px solid var(--color-texture)}
+.bridge a:hover{box-shadow:var(--shadow-md)}
+.bridge b{font-family:var(--disp);font-size:19px;display:block;margin-bottom:2px}
+.bridge span{color:var(--color-primary);font-weight:600;font-size:14px}
+
+/* footer */
+footer{background:var(--color-primary-dark);color:#fff;padding:32px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:14px;opacity:.9}
+
+/* mobile sticky bar */
+.sticky-mobile{display:none;position:fixed;bottom:0;left:0;right:0;z-index:50;background:#fff;box-shadow:0 -2px 12px rgba(30,42,30,.15);padding:8px;gap:8px}
+.sticky-mobile .btn{flex:1;min-height:48px}
+
+@media(max-width:1024px){.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:768px){
+  nav.main{display:none;position:absolute;top:64px;left:0;right:0;background:var(--color-primary-dark);flex-direction:column;gap:0;padding:8px 0}
+  nav.main.open{display:flex}
+  nav.main a{padding:14px 24px}
+  .burger{display:block}
+  .tiles{grid-template-columns:1fr}
+  .visit{grid-template-columns:1fr}
+  .bridge{grid-template-columns:1fr}
+  .hero .scrim{background:linear-gradient(180deg,rgba(35,74,38,.55),rgba(35,74,38,.85))}
+  section{padding:40px 0}
+  body{padding-bottom:72px}
+  .sticky-mobile{display:flex}
+}
+@media(max-width:640px){.cards{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap hd">
+    <a class="brand" href="#"><span class="mono">CC</span> Cozy's Corner</a>
+    <nav class="main" id="nav">
+      <a href="#fresh">Shop Fresh</a>
+      <a href="#afford">Deals &amp; SNAP</a>
+      <a href="#bridge">Organic</a>
+      <a href="#bridge">Storage Guide</a>
+      <a href="#visit">Visit Us</a>
+    </nav>
+    <button class="burger" aria-label="Menu" onclick="document.getElementById('nav').classList.toggle('open')">☰</button>
+  </div>
+</header>
+
+<!-- 1 · HERO -->
+<section class="hero" style="padding:0">
+  <video class="bg" autoplay muted loop playsinline poster="../../assets/hero-ref.png" aria-hidden="true">
+    <source src="../../assets/clip-01-fresh-hero.mp4" type="video/mp4">
+  </video>
+  <div class="scrim"></div>
+  <div class="wrap"><div class="inner">
+    <div class="eyebrow">Fresh produce in Eight Mile, AL</div>
+    <h1>Fresh produce, right on the corner.</h1>
+    <p class="sub">Fruit and vegetables picked for today, at prices that make sense. Come see what's fresh.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="#afford">See this week's deals</a>
+      <a class="btn btn-secondary" href="#visit" style="color:#fff;border-color:#fff">Get directions</a>
+    </div>
+    <div class="trust">New management · Open in Eight Mile · <span class="snap">We take SNAP &amp; EBT</span></div>
+  </div></div>
+</section>
+
+<!-- 2 · WHAT'S FRESH -->
+<section id="fresh"><div class="wrap">
+  <h2 class="sec-title">What's fresh today</h2>
+  <p class="sec-sub">Picked for today and priced plainly. Here's what just came in.</p>
+  <div class="cards">
+    <div class="card">
+      <div class="ph" style="background:#c0392b"><span class="badge badge-sale b">On Sale</span>Vine Tomatoes</div>
+      <div class="body"><div class="nm">Vine tomatoes</div><div class="dsc">Picked local, ripe now.</div><div class="pr">$1.49 <small>/ lb</small></div></div>
+    </div>
+    <div class="card">
+      <div class="ph" style="background:var(--color-accent-gold);color:#1E2A1E">Sweet Corn</div>
+      <div class="body"><div class="nm">Sweet corn</div><div class="dsc">Just in this week.</div><div class="pr">4 <small>ears / $2</small></div></div>
+    </div>
+    <div class="card">
+      <div class="ph" style="background:var(--color-leaf);color:#1E2A1E"><span class="badge badge-local b">Local</span>Collard &amp; Turnip Greens</div>
+      <div class="body"><div class="nm">Collard &amp; turnip greens</div><div class="dsc">Southern-fresh, by the bunch.</div><div class="pr">$2.99 <small>/ bunch</small></div></div>
+    </div>
+    <div class="card">
+      <div class="ph" style="background:#7a4a2b">Conecuh Sausage</div>
+      <div class="body"><div class="nm">Conecuh sausage</div><div class="dsc">The good stuff. Stocked.</div><div class="pr">$5.99 <small>/ pack</small></div></div>
+    </div>
+  </div>
+  <a class="link" href="#">See everything fresh →</a>
+</div></section>
+
+<!-- 3 · LOCAL PROMISE -->
+<section class="promise"><div class="wrap">
+  <h2>Local, fresh, and close to home</h2>
+  <p>We're your corner market in Eight Mile, serving Whistler, Mobile, and Prichard. Real produce, local staples, and small-batch goods like local honey and Amish jellies. Fresher than the big box, and a whole lot closer.</p>
+</div></section>
+
+<!-- 4 · AFFORDABLE + SNAP -->
+<section class="afford" id="afford"><div class="wrap row">
+  <div>
+    <h2>Fresh doesn't have to cost more</h2>
+    <p>Good food should be within reach. We keep prices plain and honest, run weekly deals, and we're proud to accept SNAP and EBT.</p>
+  </div>
+  <div class="actions">
+    <span class="badge badge-snap" style="font-size:14px;padding:8px 14px">SNAP / EBT accepted</span>
+    <a class="btn btn-primary" href="#">Shop the deals</a>
+  </div>
+</div></section>
+
+<!-- 5 · HOW TO GET IT -->
+<section><div class="wrap">
+  <h2 class="sec-title">Three ways to get your produce</h2>
+  <p class="sec-sub">However works for you.</p>
+  <div class="tiles">
+    <div class="tile"><h3>In-store</h3><p>Come pick your own. 4102 Saint Stephens Rd, Eight Mile.</p></div>
+    <div class="tile"><h3>In-store pickup</h3><p>Call ahead and we'll have it ready. 251-270-5174.</p></div>
+    <div class="tile"><h3>DoorDash</h3><p>Want it brought to you? We deliver through DoorDash.</p></div>
+  </div>
+</div></section>
+
+<!-- 6 · VISIT US -->
+<section id="visit" style="background:#fff;border-top:1px solid #ece6da"><div class="wrap">
+  <h2 class="sec-title">Come see us</h2>
+  <p class="sec-sub">Your corner market, open and under new management.</p>
+  <div class="visit">
+    <div>
+      <dl>
+        <dt>Address</dt><dd>4102 Saint Stephens Rd, Eight Mile, AL 36612</dd>
+        <dt>Phone</dt><dd>251-270-5174</dd>
+        <dt>Serving</dt><dd>Eight Mile · Whistler · Mobile · Prichard</dd>
+        <dt>Ways to shop</dt><dd>In-store · Pickup · DoorDash</dd>
+      </dl>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn btn-primary" href="#">Get directions</a>
+        <a class="btn btn-secondary" href="#">See hours</a>
+      </div>
+    </div>
+    <div class="map">Map — 4102 Saint Stephens Rd</div>
+  </div>
+</div></section>
+
+<!-- 7 · CROSS-SILO -->
+<section id="bridge"><div class="wrap">
+  <div class="bridge">
+    <a href="#"><b>Going organic?</b><span>See our organic picks and fresh herbs →</span></a>
+    <a href="#"><b>Want it to last?</b><span>Read our produce storage guide →</span></a>
+  </div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>Cozy's Corner Produce Market · 4102 Saint Stephens Rd, Eight Mile, AL</span>
+  <span>251-270-5174 · We accept SNAP &amp; EBT</span>
+</div></footer>
+
+<!-- mobile sticky action bar -->
+<div class="sticky-mobile">
+  <a class="btn btn-primary" href="#visit">Directions</a>
+  <a class="btn btn-secondary" href="#visit">Hours</a>
+</div>
+
+</body>
+</html>
