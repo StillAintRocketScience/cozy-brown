@@ -55,8 +55,8 @@ Fruit and vegetables picked for today, at prices that make sense. Come see what'
 **Heading:** Local, fresh, and close to home
 **Body:**
 We're your corner market in Eight Mile, serving Whistler, Mobile, and Prichard. Real produce,
-local staples, and small-batch goods like local honey and Amish jellies. Fresher than the big
-box, and a whole lot closer.
+local staples, and small-batch goods like local honey and Amish jellies. A whole lot closer
+than the big box.
 
 ---
 
